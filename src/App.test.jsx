@@ -14,7 +14,7 @@ beforeAll(() => {
 
 test("renders the main sections", () => {
 	render(<App />);
-	expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Vivya/);
+	expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/VEECODESFORCE/);
 	expect(screen.getByRole("heading", { name: /where i’ve worked/i })).toBeInTheDocument();
 	expect(screen.getByRole("heading", { name: /things i’ve built/i })).toBeInTheDocument();
 	expect(screen.getByRole("heading", { name: /keep in touch/i })).toBeInTheDocument();

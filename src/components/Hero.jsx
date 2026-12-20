@@ -1,13 +1,17 @@
 import React from "react";
 import { SiGithub, SiLinkedin, SiSalesforce } from "react-icons/si";
-import { LuArrowDown, LuFileText } from "react-icons/lu";
+import { LuArrowDown } from "react-icons/lu";
 import { about, links, profile } from "../data/content";
-import ResumeButton from "./ResumeButton";
+import headshot from "../images/headshot-cutout.webp";
 
 const SOCIALS = [
 	{ href: links.linkedin, label: "LinkedIn profile", Icon: SiLinkedin },
 	{ href: links.github, label: "GitHub repositories", Icon: SiGithub },
-	{ href: links.trailblazer, label: "Salesforce Trailblazer profile", Icon: SiSalesforce },
+	{
+		href: links.trailblazer,
+		label: "Salesforce Trailblazer profile",
+		Icon: SiSalesforce,
+	},
 ];
 
 const Hero = () => {
@@ -20,7 +24,6 @@ const Hero = () => {
 							<span aria-hidden="true">{"//"}</span> {profile.brand}
 						</p>
 						<h1 id="hero-title" className="heroTitle">
-							<span className="heroHello">Hello, I’m</span>
 							<span className="heroName">
 								<span className="heroNameEcho" aria-hidden="true">
 									{profile.displayName}
@@ -29,7 +32,7 @@ const Hero = () => {
 							</span>
 							<span className="visuallyHidden">
 								{" "}
-								({profile.name}), {profile.role}
+								({profile.brand}), {profile.role}
 							</span>
 						</h1>
 						<p className="heroTagline">
@@ -41,19 +44,16 @@ const Hero = () => {
 							<a href="#projects" className="btn btnPrimary">
 								See my work <LuArrowDown aria-hidden="true" />
 							</a>
-							<ResumeButton>
-								<LuFileText aria-hidden="true" />
-							</ResumeButton>
 						</div>
 
 						<ul className="heroSocials" aria-label="Profiles">
-							{SOCIALS.map(({ href, label, Icon }, index) => (
+							{SOCIALS.map(({ href, label, Icon }) => (
 								<li key={href}>
 									<a
 										href={href}
 										target="_blank"
 										rel="noreferrer"
-										className={`iconBtn${index === 0 ? " isPrimary" : ""}`}
+										className="iconBtn"
 										aria-label={`${label} (opens in a new tab)`}
 									>
 										<Icon aria-hidden="true" />
@@ -73,8 +73,8 @@ const Hero = () => {
 								<div className="heroPortraitCircle">
 									<img
 										className="heroPortrait"
-										src={require("../images/headshot-cutout.webp")}
-										alt={`Portrait of ${profile.name}`}
+										src={headshot}
+										alt={`Portrait of ${profile.brand}`}
 										width="800"
 										height="800"
 									/>
@@ -86,7 +86,13 @@ const Hero = () => {
 						<p className="heroChip heroBadge">
 							<span className="badgeStack" aria-hidden="true">
 								{about.certifications.map((cert) => (
-									<img key={cert.name} src={cert.image} alt="" width="40" height="40" />
+									<img
+										key={cert.name}
+										src={cert.image}
+										alt=""
+										width="40"
+										height="40"
+									/>
 								))}
 							</span>
 							<span>

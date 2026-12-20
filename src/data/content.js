@@ -2,29 +2,27 @@
  * Site content — single source of truth.
  *
  * Every fact here comes from the existing site or its git history.
- * Anything missing is marked with PLACEHOLDER so it is easy to find:
- * search this file for "PLACEHOLDER" before deploying.
  */
 
-export const PLACEHOLDER = "[Placeholder]";
+import adminBadge from "../images/2025-03_Badge_SF-Certified_Platform-Admin_High-Res.png";
+import accountEngagementBadge from "../images/2023-07_Badge_SF-Certified_MC-AE-Specialist_High-Res.png";
+import aiAssociateBadge from "../images/2023-07_Badge_SF-Certified_AI-Associate_High-Res.png";
+import simpalaLogo from "../images/Simpala-Logo.jpeg";
+import marcloudLogo from "../images/Marcloud-Logo.jpeg";
+import ricsLogo from "../images/RICS-LOGO.png";
+import bootsLogo from "../images/Boots-UK-Logo.png";
+import nivaShot from "../images/NIVA.png";
+import ticketlyShot from "../images/ticketly.png";
+import frugalShot from "../images/fdeskmob.png";
 
 export const profile = {
-	name: "Vivya Nkonjera",
-	firstName: "Vivya",
-	// Name shown large in the hero (styled uppercase as "VEE")
-	displayName: "Vee",
+	displayName: "Vcf",
 	brand: "VEECODESFORCE",
 	tagline: "Salesforce, engineered right",
 	// How you describe yourself today (past job titles stay as they were in `experience`)
 	role: "Salesforce Developer",
 	summary:
 		"Salesforce developer building on the platform with Apex, Lightning Web Components, JavaScript and SQL, backed by 3+ years delivering Salesforce and Marketing Cloud solutions.",
-	// PLACEHOLDER: add an email address to show a "copy email" / mailto option.
-	email: "",
-	// PLACEHOLDER: add your CV as /public/resume.pdf and set this to "/resume.pdf".
-	resumeUrl: "",
-	// PLACEHOLDER: optional location / availability line, e.g. "London, UK · Open to roles".
-	location: "",
 };
 
 export const links = {
@@ -42,64 +40,34 @@ export const about = {
 	stats: [
 		{ value: "3+", label: "years hands-on Salesforce delivery" },
 		{ value: "3", label: "Salesforce certifications" },
-		{ value: "Apex · LWC · JS · SQL", label: "core development stack", isText: true },
-	],
-	skillGroups: [
 		{
-			label: "Salesforce platform",
-			items: [
-				"Salesforce Core",
-				"Marketing Cloud",
-				"Account Engagement (Pardot)",
-				"Journey Builder",
-				"Automation Studio",
-				"Email Studio",
-				"Content Builder",
-			],
-		},
-		{
-			label: "Development",
-			items: ["Apex", "Lightning Web Components", "SOQL", "SQL", "AMPscript"],
-		},
-		{
-			label: "Web & marketing tech",
-			items: [
-				"HTML",
-				"CSS",
-				"JavaScript",
-				"React",
-				"PHP",
-				"MySQL",
-				"Adobe Campaign",
-				"Movable Ink",
-				"Airship",
-			],
+			value: "Apex · LWC · JS · SQL",
+			label: "core development stack",
+			isText: true,
 		},
 	],
 	certifications: [
 		{
 			name: "Salesforce Certified Platform Administrator",
-			image: require("../images/2025-03_Badge_SF-Certified_Platform-Admin_High-Res.png"),
+			image: adminBadge,
 		},
 		{
 			name: "Salesforce Certified Marketing Cloud Account Engagement Specialist",
-			image: require("../images/2023-07_Badge_SF-Certified_MC-AE-Specialist_High-Res.png"),
+			image: accountEngagementBadge,
 		},
 		{
 			name: "Salesforce Certified AI Associate",
-			image: require("../images/2023-07_Badge_SF-Certified_AI-Associate_High-Res.png"),
+			image: aiAssociateBadge,
 		},
 	],
 };
 
-/* Dates restored from the site's git history (commit 43ffbf1). */
 export const experience = [
 	{
 		id: "simpala",
 		company: "Simpala",
 		role: "Salesforce Technical Consultant",
-		dates: "Nov 2024 – Nov 2025",
-		logo: require("../images/Simpala-Logo.jpeg"),
+		logo: simpalaLogo,
 		summary:
 			"Apex and Lightning Web Component customisations, Salesforce Core administration and automation, plus Marketing Cloud and Account Engagement delivery.",
 		description:
@@ -117,20 +85,24 @@ export const experience = [
 		id: "marcloud",
 		company: "Marcloud Consulting",
 		role: "Account Engagement Consultant",
-		dates: "May – Jul 2024",
-		logo: require("../images/Marcloud-Logo.jpeg"),
+		logo: marcloudLogo,
 		summary:
 			"HTML, CSS and JavaScript templates and landing pages, plus Account Engagement automation integrated with Salesforce Core.",
 		description:
 			"Built dynamic email templates and landing pages using HTML, CSS and JavaScript, aligned with brand guidelines and campaign objectives. Integrated Account Engagement with Salesforce Core to enable accurate lead tracking, seamless data flow and actionable reporting for sales teams. Developed automation rules, completion actions and segmentation lists to streamline lead qualification and assignment, and built Engagement Studio programs for personalised, multi-touch journeys.",
-		tools: ["HTML", "CSS", "JavaScript", "Account Engagement", "Engagement Studio"],
+		tools: [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Account Engagement",
+			"Engagement Studio",
+		],
 	},
 	{
 		id: "rics",
 		company: "RICS",
 		role: "CRM Technical Specialist",
-		dates: "Oct 2022 – Mar 2024",
-		logo: require("../images/RICS-LOGO.png"),
+		logo: ricsLogo,
 		summary:
 			"Custom HTML email templates and automated communications in Adobe Campaign Standard.",
 		description:
@@ -141,8 +113,7 @@ export const experience = [
 		id: "boots",
 		company: "Boots UK",
 		role: "Adobe Campaign Specialist",
-		dates: "Jan – Aug 2022",
-		logo: require("../images/Boots-UK-Logo.png"),
+		logo: bootsLogo,
 		summary:
 			"HTML, CSS and JavaScript templates in Adobe Campaign Classic and AEM, Movable Ink personalisation and Airship app messaging.",
 		description:
@@ -159,20 +130,32 @@ export const experience = [
 	},
 ];
 
+/*
+ * Card buttons: `live` adds "View site"; `repo` adds "View details" (GitHub),
+ * except when `context` is "Client project".
+ */
 export const projects = [
+	{
+		id: "NIVA",
+		title: "NIVA",
+		tagline: "Client site for local business",
+		theme: "orange",
+		image: nivaShot,
+		imageAlt: "NIVA Hero page",
+		stack: ["React", "vitejs"],
+		context: "Client project",
+		repo: "",
+		live: "https://weareniva.com/",
+	},
 	{
 		id: "ticketly",
 		title: "Ticketly",
 		tagline: "Helpdesk for website issues",
 		theme: "indigo",
-		image: require("../images/ticketly.png"),
+		image: ticketlyShot,
 		imageAlt: "Ticketly login screen with a glowing globe illustration",
-		description:
-			"Ticketly is a helpdesk system that allows users to raise tickets related to website issues. It's built using React on the front-end accompanied by a Firebase back-end.",
 		stack: ["React", "Firebase"],
 		context: "Personal project",
-		// PLACEHOLDER: what you built, key features, what you learned.
-		details: [],
 		repo: "https://github.com/vivyankonjera/ticketly",
 		live: "",
 	},
@@ -181,31 +164,11 @@ export const projects = [
 		title: "Frugal",
 		tagline: "Expense monitor web app",
 		theme: "green",
-		image: require("../images/fdeskmob.png"),
+		image: frugalShot,
 		imageAlt: "Frugal expense monitor login page with a green navigation bar",
-		description:
-			"Frugal was developed as part of my web development module's assessment. It's a full-stack application using the MVC architecture. The front-end is made up of Blade templates supported by a Laravel back-end.",
 		stack: ["Laravel", "MySQL", "Bootstrap"],
-		context: "University module assessment",
-		// PLACEHOLDER: what you built, key features, what you learned.
-		details: [],
+		context: "Personal project",
 		repo: "https://github.com/vivyankonjera/frugal",
-		live: "",
-	},
-	{
-		id: "placeholder-salesforce",
-		placeholder: true,
-		title: "Salesforce case study",
-		tagline: "PLACEHOLDER — add a recent project",
-		theme: "magenta",
-		image: null,
-		imageAlt: "",
-		description:
-			"PLACEHOLDER: a short, anonymised write-up of a recent Salesforce or Marketing Cloud build — the problem, your approach and the result.",
-		stack: [],
-		context: "PLACEHOLDER",
-		details: [],
-		repo: "",
 		live: "",
 	},
 ];

@@ -1,9 +1,8 @@
 import React from "react";
 import { SiGithub, SiLinkedin, SiSalesforce } from "react-icons/si";
-import { LuArrowUpRight, LuFileText, LuMail } from "react-icons/lu";
+import { LuArrowUpRight } from "react-icons/lu";
 import { links, profile } from "../data/content";
 import useReveal from "../hooks/useReveal";
-import ResumeButton from "./ResumeButton";
 
 const CHANNELS = [
 	{
@@ -56,14 +55,6 @@ const Contact = () => {
 									<SiLinkedin aria-hidden="true" /> Message me on LinkedIn
 									<span className="visuallyHidden"> (opens in a new tab)</span>
 								</a>
-								{profile.email && (
-									<a href={`mailto:${profile.email}`} className="btn btnGhost">
-										<LuMail aria-hidden="true" /> {profile.email}
-									</a>
-								)}
-								<ResumeButton className="btn btnGhost">
-									<LuFileText aria-hidden="true" />
-								</ResumeButton>
 							</div>
 						</div>
 
@@ -91,7 +82,7 @@ const Contact = () => {
 			<footer className="siteFooter">
 				<div className="container footerInner">
 					<p>
-						© {year} {profile.name} · <span className="footerBrand">{profile.brand}</span>
+						© {year} <span className="footerBrand">{profile.brand}</span>
 					</p>
 					<p className="footerNote">{profile.tagline}.</p>
 				</div>

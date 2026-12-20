@@ -59,7 +59,6 @@
 	/* Layers */
 	--z-nav: 40;
 	--z-progress: 50;
-	--z-dialog: 100;
 }
 
 /* ------------------------------------------------------------------
@@ -225,16 +224,6 @@ main:focus {
 .sectionHeader.centered .sectionLead {
 	margin-left: auto;
 	margin-right: auto;
-}
-
-.placeholder {
-	display: inline-block;
-	padding: 2px 8px;
-	border: 1px dashed currentColor;
-	border-radius: 6px;
-	font-family: var(--font-mono);
-	font-size: 0.8125rem;
-	opacity: 0.85;
 }
 
 /* ------------------------------------------------------------------

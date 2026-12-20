@@ -8,6 +8,7 @@
 	/* Plain full-width panel with square edges */
 	background: var(--color-tertiary);
 	color: var(--color-on-dark);
+	border-radius: 32px 0 0 32px;
 }
 
 /* Subtle dotted grid + glow for a technical feel (clipped to the panel) */
@@ -27,7 +28,10 @@
 
 .expBg::before {
 	inset: 0;
-	background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+	background-image: radial-gradient(
+		rgba(255, 255, 255, 0.09) 1px,
+		transparent 1px
+	);
 	background-size: 24px 24px;
 	mask-image: linear-gradient(160deg, #000 0%, transparent 60%);
 	-webkit-mask-image: linear-gradient(160deg, #000 0%, transparent 60%);
