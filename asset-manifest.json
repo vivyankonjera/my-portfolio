@@ -1,22 +1,22 @@
 {
   "files": {
-    "main.css": "/static/css/main.09d1db5d.css",
-    "main.js": "/static/js/main.61a0b4a7.js",
+    "main.css": "/static/css/main.876b361b.css",
+    "main.js": "/static/js/main.7b4d8ea7.js",
     "static/js/453.15a626a8.chunk.js": "/static/js/453.15a626a8.chunk.js",
     "static/media/ticketly.png": "/static/media/ticketly.d9f9d1d9b1829feeecfa.png",
-    "static/media/headshot-hero.jpg": "/static/media/headshot-hero.ee8de6f22ebe49f591ad.jpg",
     "static/media/2023-07_Badge_SF-Certified_MC-AE-Specialist_High-Res.png": "/static/media/2023-07_Badge_SF-Certified_MC-AE-Specialist_High-Res.0a61bfec10a12c6299be.png",
+    "static/media/headshot-cutout.webp": "/static/media/headshot-cutout.c8c45a9bcffa1a3e9ad0.webp",
     "static/media/2025-03_Badge_SF-Certified_Platform-Admin_High-Res.png": "/static/media/2025-03_Badge_SF-Certified_Platform-Admin_High-Res.d58dee671fc90a42a76d.png",
     "static/media/2023-07_Badge_SF-Certified_AI-Associate_High-Res.png": "/static/media/2023-07_Badge_SF-Certified_AI-Associate_High-Res.19d94e4fe08662a997db.png",
     "static/media/fdeskmob.png": "/static/media/fdeskmob.003d5470a46b372b39d3.png",
     "static/media/Boots-UK-Logo.png": "/static/media/Boots-UK-Logo.339d64081c4f2dc925fa.png",
     "index.html": "/index.html",
-    "main.09d1db5d.css.map": "/static/css/main.09d1db5d.css.map",
-    "main.61a0b4a7.js.map": "/static/js/main.61a0b4a7.js.map",
+    "main.876b361b.css.map": "/static/css/main.876b361b.css.map",
+    "main.7b4d8ea7.js.map": "/static/js/main.7b4d8ea7.js.map",
     "453.15a626a8.chunk.js.map": "/static/js/453.15a626a8.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.09d1db5d.css",
-    "static/js/main.61a0b4a7.js"
+    "static/css/main.876b361b.css",
+    "static/js/main.7b4d8ea7.js"
   ]
 }
