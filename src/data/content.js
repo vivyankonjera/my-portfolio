@@ -172,3 +172,27 @@ export const projects = [
 		live: "",
 	},
 ];
+
+/*
+ * Salesforce demos (shown above the projects). Placeholders for now: replace
+ * each entry with a real one in the same shape as `projects`, and drop
+ * `placeholder: true` once it has a screenshot and links.
+ */
+export const salesforceDemos = [
+	{
+		id: "demo-1",
+		placeholder: true,
+		title: "Salesforce demo 1",
+		tagline: "Demo details to be added",
+		theme: "blue",
+		context: "Salesforce demo",
+	},
+	{
+		id: "demo-2",
+		placeholder: true,
+		title: "Salesforce demo 2",
+		tagline: "Demo details to be added",
+		theme: "blue",
+		context: "Salesforce demo",
+	},
+];

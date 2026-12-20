@@ -22,17 +22,6 @@
 	overflow: hidden;
 }
 
-/* Gentle hover used by the certification badge */
-@keyframes float {
-	0%,
-	100% {
-		transform: translate3d(0, 0, 0);
-	}
-	50% {
-		transform: translate3d(0, -12px, 0);
-	}
-}
-
 /* Copy column */
 .heroCopy {
 	display: flex;
@@ -148,43 +137,6 @@
 		var(--shadow-md);
 }
 
-/* Flip card: front = photo, back = brand gradient. Both faces hide their
-   reverse side so only one shows at a time while the card turns. */
-.heroFlip {
-	position: absolute;
-	inset: 0;
-	transform-style: preserve-3d;
-}
-
-.heroPortraitCircle,
-.heroPortraitBack {
-	-webkit-backface-visibility: hidden;
-	backface-visibility: hidden;
-}
-
-.heroPortraitBack {
-	position: absolute;
-	inset: 0;
-	border-radius: 50%;
-	border: 8px solid var(--color-card);
-	background:
-		radial-gradient(
-			circle at 30% 25%,
-			rgba(255, 255, 255, 0.45),
-			transparent 50%
-		),
-		radial-gradient(
-			circle at 70% 80%,
-			rgba(47, 91, 255, 0.35),
-			transparent 55%
-		),
-		linear-gradient(150deg, #8b5cf6 0%, #ff4fb3 50%, #2f5bff 100%);
-	box-shadow:
-		0 30px 60px -24px rgba(139, 92, 246, 0.55),
-		var(--shadow-md);
-	transform: rotateY(180deg);
-}
-
 .heroPortrait {
 	width: 100%;
 	height: 100%;
@@ -264,39 +216,36 @@
  *  3. The outer planet is staggered 100ms after the inner one.
  * Gated on no-preference so reduced-motion visitors get a static layout.
  */
+/*
+ * Intro timeline (~1.75s): the orbits sweep in and settle into their slow
+ * spin while the portrait fades up. Each orbit's easing ends at its spin
+ * speed, so the hand-off is seamless (curve end slope = spin speed x
+ * duration / 270deg).
+ */
 @media (prefers-reduced-motion: no-preference) {
-	.heroPortraitWrap {
-		perspective: 1200px;
-	}
-
-	.heroFlip {
-		animation: portraitFlip 400ms cubic-bezier(0.65, 0, 0.35, 1) 1650ms both;
-		will-change: transform;
-	}
-
-	/* Fade the faces, not the card: opacity on .heroFlip would flatten its 3D
-	   and break backface hiding (the photo would show through the back). */
-	.heroPortraitCircle,
-	.heroPortraitBack {
-		animation: heroFade 300ms var(--ease-out) both;
+	/* Slow fade, finishing as the outer orbit settles */
+	.heroPortraitCircle {
+		animation: portraitIn 1100ms cubic-bezier(0.33, 0, 0.2, 1) 650ms both;
 	}
 
 	.heroOrbit {
 		will-change: transform;
 	}
 
+	/* 20deg/s spin (360deg / 18s) */
 	.heroOrbitInner {
 		animation:
-			heroFade 350ms var(--ease-out) 150ms both,
-			orbitSweep 1500ms cubic-bezier(0.15, 0.6, 0.55, 0.95) 150ms both,
-			spin 18s linear 1650ms infinite;
+			heroFade 350ms var(--ease-out) 100ms both,
+			orbitSweep 1300ms cubic-bezier(0.15, 0.6, 0.55, 0.957) 100ms both,
+			spin 18s linear 1400ms infinite;
 	}
 
+	/* 8.6deg/s spin (360deg / 42s) */
 	.heroOrbitOuter {
 		animation:
-			heroFade 350ms var(--ease-out) 250ms both,
-			orbitSweep 1800ms cubic-bezier(0.15, 0.6, 0.55, 0.974) 250ms both,
-			spin 42s linear 2050ms infinite;
+			heroFade 350ms var(--ease-out) 200ms both,
+			orbitSweep 1500ms cubic-bezier(0.15, 0.6, 0.55, 0.979) 200ms both,
+			spin 42s linear 1700ms infinite;
 	}
 }
 
@@ -306,12 +255,10 @@
 	}
 }
 
-@keyframes portraitFlip {
+@keyframes portraitIn {
 	from {
-		transform: rotateY(180deg);
-	}
-	to {
-		transform: rotateY(0deg);
+		opacity: 0;
+		transform: scale(0.94);
 	}
 }
 
@@ -380,10 +327,6 @@
 
 .badgeStack img:first-child {
 	margin-left: 0;
-}
-
-.js-motion .heroBadge {
-	animation: float 6s ease-in-out infinite;
 }
 
 /* ==================================================================
@@ -594,14 +537,10 @@
 		inset: -42px;
 	}
 
-	/* Badge stops floating and sits under the portrait, right-aligned */
+	/* Badge sits under the portrait, right-aligned */
 	.heroBadge {
 		position: static;
 		align-self: flex-end;
-	}
-
-	.js-motion .heroBadge {
-		animation: none;
 	}
 
 	.aboutGrid {

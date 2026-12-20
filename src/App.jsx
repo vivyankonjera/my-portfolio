@@ -6,7 +6,7 @@ import About from "./components/About";
 import Experience from "./components/Experience";
 // LwcLab (animated LWC test IDE) is hidden for now; re-add the import and
 // <LwcLab /> below Experience to bring it back.
-import Projects from "./components/Projects";
+import Projects, { SalesforceDemos } from "./components/Projects";
 import Contact from "./components/Contact";
 import TopButton from "./components/TopButton";
 import ProgressBar from "./components/ProgressBar";
@@ -36,6 +36,7 @@ function App() {
 				<About />
 				<Experience />
 				<Projects />
+				<SalesforceDemos />
 				<Contact />
 			</main>
 			<TopButton />

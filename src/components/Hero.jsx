@@ -68,18 +68,14 @@ const Hero = () => {
 							{/* Two "planets" on orbits of different sizes and speeds */}
 							<span className="heroOrbit heroOrbitInner" aria-hidden="true" />
 							<span className="heroOrbit heroOrbitOuter" aria-hidden="true" />
-							{/* Two-sided card: gradient back flips round to reveal the photo */}
-							<div className="heroFlip">
-								<div className="heroPortraitCircle">
-									<img
-										className="heroPortrait"
-										src={headshot}
-										alt={`Portrait of ${profile.brand}`}
-										width="800"
-										height="800"
-									/>
-								</div>
-								<div className="heroPortraitBack" aria-hidden="true" />
+							<div className="heroPortraitCircle">
+								<img
+									className="heroPortrait"
+									src={headshot}
+									alt={`Portrait of ${profile.brand}`}
+									width="800"
+									height="800"
+								/>
 							</div>
 						</div>
 

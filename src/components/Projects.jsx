@@ -6,9 +6,10 @@ import {
 	SiLaravel,
 	SiMysql,
 	SiReact,
+	SiSalesforce,
 } from "react-icons/si";
 import { LuArrowUpRight, LuExternalLink } from "react-icons/lu";
-import { links, projects } from "../data/content";
+import { links, projects, salesforceDemos } from "../data/content";
 import useReveal from "../hooks/useReveal";
 
 const STACK_ICONS = {
@@ -31,8 +32,47 @@ const StackIcons = ({ stack }) => (
 // Client sites never show "View details", only "View site".
 const CLIENT_CONTEXT = "Client project";
 
+const PLACEHOLDER_TEXT = "To be added";
+
 const ProjectCard = ({ project, index }) => {
 	const detailsUrl = project.context === CLIENT_CONTEXT ? "" : project.repo;
+
+	// Placeholder: same card shape, with a framed "coming soon" panel in place
+	// of the screenshot and no buttons.
+	if (project.placeholder) {
+		return (
+			<li className="projectItem reveal" style={{ "--i": index }}>
+				<article className={`projectCard isPlaceholder theme-${project.theme}`}>
+					<div className="projectHead">
+						<div>
+							<h3 className="projectTitle">{project.title}</h3>
+							<p className="projectTagline">{project.tagline}</p>
+						</div>
+					</div>
+
+					<dl className="projectFacts">
+						<div>
+							<dt className="projectFactLabel">Tech stack</dt>
+							<dd className="projectFactValue">{PLACEHOLDER_TEXT}</dd>
+						</div>
+						<div>
+							<dt className="projectFactLabel">Context</dt>
+							<dd className="projectFactValue">{project.context}</dd>
+						</div>
+					</dl>
+
+					<div className="projectMedia">
+						<span className="projectLayer layer1" aria-hidden="true" />
+						<span className="projectLayer layer2" aria-hidden="true" />
+						<div className="projectComingSoon">
+							<SiSalesforce aria-hidden="true" />
+							<span>Demo coming soon</span>
+						</div>
+					</div>
+				</article>
+			</li>
+		);
+	}
 
 	return (
 		<li className="projectItem reveal" style={{ "--i": index }}>
@@ -109,42 +149,69 @@ const ProjectCard = ({ project, index }) => {
 	);
 };
 
-const Projects = () => {
+/* One layout for both project sections; `more` adds the GitHub link below. */
+const ProjectSection = ({ id, className, eyebrow, title, lead, items, more = false }) => {
 	const ref = useReveal({ threshold: 0.1 });
 	return (
-		<section id="projects" className="section projects" aria-labelledby="projects-title" ref={ref}>
+		<section
+			id={id}
+			className={`section projects ${className || ""}`.trim()}
+			aria-labelledby={`${id}-title`}
+			ref={ref}
+		>
 			<div className="container">
 				<div className="sectionHeader centered">
-					<p className="eyebrow">projects.list()</p>
-					<h2 id="projects-title" className="sectionTitle">
-						Things I’ve built
+					<p className="eyebrow">{eyebrow}</p>
+					<h2 id={`${id}-title`} className="sectionTitle">
+						{title}
 					</h2>
-					<p className="sectionLead">
-						Full-stack apps built with JavaScript (React), PHP (Laravel) and SQL.
-						Explore the code or visit the live site.
-					</p>
+					<p className="sectionLead">{lead}</p>
 				</div>
 
 				<ul className="projectGrid">
-					{projects.map((project, index) => (
+					{items.map((project, index) => (
 						<ProjectCard key={project.id} project={project} index={index} />
 					))}
 				</ul>
 
-				<div className="projectsMore">
-					<a
-						className="btn btnGhost"
-						href={links.github}
-						target="_blank"
-						rel="noreferrer"
-					>
-						<SiGithub aria-hidden="true" /> Explore more on GitHub
-						<span className="visuallyHidden"> (opens in a new tab)</span>
-					</a>
-				</div>
+				{more && (
+					<div className="projectsMore">
+						<a
+							className="btn btnGhost"
+							href={links.github}
+							target="_blank"
+							rel="noreferrer"
+						>
+							<SiGithub aria-hidden="true" /> Explore more on GitHub
+							<span className="visuallyHidden"> (opens in a new tab)</span>
+						</a>
+					</div>
+				)}
 			</div>
 		</section>
 	);
 };
+
+export const SalesforceDemos = () => (
+	<ProjectSection
+		id="demos"
+		className="demos"
+		eyebrow="demos.run()"
+		title="Salesforce demos"
+		lead="Demos built on the Salesforce platform. Details to be added."
+		items={salesforceDemos}
+	/>
+);
+
+const Projects = () => (
+	<ProjectSection
+		id="projects"
+		eyebrow="projects.list()"
+		title="Things I’ve built"
+		lead="Full-stack apps built with JavaScript (React), PHP (Laravel) and SQL. Explore the code or visit the live site."
+		items={projects}
+		more
+	/>
+);
 
 export default Projects;
