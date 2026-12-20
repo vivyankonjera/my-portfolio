@@ -22,54 +22,7 @@
 	overflow: hidden;
 }
 
-/* Decorative floating orbs */
-.orb {
-	position: absolute;
-	z-index: -1;
-	border-radius: 50%;
-	pointer-events: none;
-}
-
-.orb1 {
-	width: 22px;
-	height: 22px;
-	top: 14%;
-	left: 34%;
-	background: radial-gradient(circle at 30% 30%, #fff, #b9c1d6);
-	box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.12);
-}
-
-.orb2 {
-	width: 30px;
-	height: 30px;
-	bottom: 12%;
-	left: 40%;
-	border: 7px solid #c9cfdd;
-	background: transparent;
-}
-
-.orb3 {
-	width: 14px;
-	height: 14px;
-	top: 9%;
-	right: 6%;
-	background: var(--gradient-brand);
-	opacity: 0.8;
-}
-
-.js-motion .orb {
-	animation: float 7s ease-in-out infinite;
-}
-
-.js-motion .orb2 {
-	animation-delay: -2s;
-	animation-duration: 9s;
-}
-
-.js-motion .orb3 {
-	animation-delay: -4s;
-}
-
+/* Gentle hover used by the certification badge */
 @keyframes float {
 	0%,
 	100% {
@@ -189,9 +142,6 @@
 	inset: 0;
 	border-radius: 50%;
 	overflow: hidden;
-	background:
-		radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 45%),
-		linear-gradient(150deg, #8b5cf6 0%, #ff4fb3 50%, #2f5bff 100%);
 	border: 8px solid var(--color-card);
 	box-shadow:
 		0 30px 60px -24px rgba(139, 92, 246, 0.55),
@@ -218,8 +168,16 @@
 	border-radius: 50%;
 	border: 8px solid var(--color-card);
 	background:
-		radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45), transparent 50%),
-		radial-gradient(circle at 70% 80%, rgba(47, 91, 255, 0.35), transparent 55%),
+		radial-gradient(
+			circle at 30% 25%,
+			rgba(255, 255, 255, 0.45),
+			transparent 50%
+		),
+		radial-gradient(
+			circle at 70% 80%,
+			rgba(47, 91, 255, 0.35),
+			transparent 55%
+		),
 		linear-gradient(150deg, #8b5cf6 0%, #ff4fb3 50%, #2f5bff 100%);
 	box-shadow:
 		0 30px 60px -24px rgba(139, 92, 246, 0.55),
@@ -265,7 +223,11 @@
 	left: 0;
 	width: 14px;
 	height: 14px;
-	background: radial-gradient(circle at 35% 30%, #ff9ed6, var(--color-secondary) 70%);
+	background: radial-gradient(
+		circle at 35% 30%,
+		#ff9ed6,
+		var(--color-secondary) 70%
+	);
 }
 
 /* Larger blue/violet planet, starting top-right (45°) */
@@ -274,7 +236,12 @@
 	left: 85.36%;
 	width: 24px;
 	height: 24px;
-	background: radial-gradient(circle at 35% 30%, #c4b5fd, #8b5cf6 45%, #2f5bff 100%);
+	background: radial-gradient(
+		circle at 35% 30%,
+		#c4b5fd,
+		#8b5cf6 45%,
+		#2f5bff 100%
+	);
 	box-shadow:
 		0 0 0 4px var(--color-surface),
 		0 6px 14px -4px rgba(47, 91, 255, 0.5);
@@ -423,7 +390,7 @@
    ABOUT
    ================================================================== */
 .gradientText {
-	background: var(--gradient-brand);
+	background: var(--color-secondary);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
@@ -569,6 +536,30 @@
 /* ==================================================================
    Responsive
    ================================================================== */
+@media (min-width: 1024px) {
+	/* Line the hero card up with the top of the side rail */
+	.hero {
+		padding-top: 16px;
+	}
+}
+
+/* Narrow laptops: the side rail takes some width, so stack the stat cards */
+@media (min-width: 1024px) and (max-width: 1240px) {
+	.statGrid {
+		grid-template-columns: 1fr;
+	}
+
+	.statCard {
+		flex-direction: row;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.statValue:not(.statValueText) {
+		min-width: 2.2ch;
+	}
+}
+
 @media (max-width: 900px) {
 	.heroFrame {
 		grid-template-columns: 1fr;
@@ -616,15 +607,9 @@
 	.aboutGrid {
 		grid-template-columns: 1fr;
 	}
-
 }
 
 @media (max-width: 560px) {
-	.orb1,
-	.orb2 {
-		display: none;
-	}
-
 	.heroActions .btn {
 		flex: 1 1 auto;
 	}

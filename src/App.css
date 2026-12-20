@@ -334,7 +334,7 @@ main:focus {
 }
 
 .navBar {
-	--notch-x: -200px;
+	--notch-y: -200px;
 	--bubble: 44px;
 	position: relative;
 	isolation: isolate;
@@ -370,11 +370,11 @@ main:focus {
 	outline-color: #ffffff;
 }
 
-/* Bubble that hangs below the bar under the active link (desktop only) */
+/* Bubble that pops out of the rail beside the active link (desktop only) */
 .navBubble {
 	position: absolute;
-	top: calc(100% - 12px);
-	left: 0;
+	top: 0;
+	left: calc(100% - 12px);
 	z-index: 1;
 	display: none;
 	place-items: center;
@@ -385,7 +385,7 @@ main:focus {
 	color: var(--color-tertiary);
 	font-size: 1.25rem;
 	box-shadow: 0 10px 22px -8px rgba(255, 122, 198, 0.7);
-	transform: translateX(calc(var(--notch-x) - var(--bubble) / 2));
+	transform: translateY(calc(var(--notch-y) - var(--bubble) / 2));
 	pointer-events: none;
 }
 
@@ -397,44 +397,6 @@ main:focus {
 	from {
 		opacity: 0;
 		transform: scale(0.4) rotate(-20deg);
-	}
-}
-
-@media (min-width: 901px) {
-	.navBar.hasNotch .navBubble {
-		display: grid;
-	}
-
-	/* Curved notch cut into the bar's bottom edge around the bubble.
-	   Notch: 27px radius (22px bubble + 5px gap), centre 10px below the bar,
-	   with smooth fillets where it meets the edge. Layer 1 (notch) is XORed
-	   out of layer 2 (solid). */
-	.navBar.hasNotch .navBgFill {
-		-webkit-mask-image:
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='40'%3E%3Cpath d='M14 40C24 40 29.9 39.3 35 33A27 27 0 0 1 77 33C82.1 39.3 88 40 98 40Z'/%3E%3C/svg%3E"),
-			linear-gradient(#000, #000);
-		mask-image:
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='40'%3E%3Cpath d='M14 40C24 40 29.9 39.3 35 33A27 27 0 0 1 77 33C82.1 39.3 88 40 98 40Z'/%3E%3C/svg%3E"),
-			linear-gradient(#000, #000);
-		-webkit-mask-size: 112px 40px, 100% 100%;
-		mask-size: 112px 40px, 100% 100%;
-		-webkit-mask-repeat: no-repeat;
-		mask-repeat: no-repeat;
-		-webkit-mask-position: calc(var(--notch-x) - 56px) 100%, 0 0;
-		mask-position: calc(var(--notch-x) - 56px) 100%, 0 0;
-		-webkit-mask-composite: xor;
-		mask-composite: exclude;
-	}
-
-	/* Slide only after the first measurement (no fly-in on load) */
-	.navBar.isReady .navBubble {
-		transition: transform 520ms var(--ease-spring);
-	}
-
-	.navBar.isReady .navBgFill {
-		transition:
-			-webkit-mask-position 520ms var(--ease-spring),
-			mask-position 520ms var(--ease-spring);
 	}
 }
 
@@ -495,14 +457,6 @@ main:focus {
 	font-weight: 600;
 }
 
-/* Desktop: the active icon "drops" into the bubble below */
-@media (min-width: 901px) {
-	.navBar.hasNotch .navLink[aria-current="true"] .navLinkIcon {
-		opacity: 0;
-		transform: translateY(10px) scale(0.6);
-	}
-}
-
 .navActions {
 	display: flex;
 	align-items: center;
@@ -537,6 +491,136 @@ main:focus {
 
 .menuToggle:hover {
 	background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- Desktop: vertical rail on the left ---------------------------- */
+@media (min-width: 1024px) {
+	:root {
+		--nav-h: 0px; /* nothing pinned to the top any more */
+		--rail-w: 104px;
+		--rail-inset: 16px;
+		/* rail + the 32px the bubble sticks out of it */
+		--rail-space: calc(var(--rail-inset) + var(--rail-w) + 32px);
+	}
+
+	body {
+		padding-left: var(--rail-space);
+	}
+
+	.siteHeader {
+		position: fixed;
+		top: var(--rail-inset);
+		bottom: var(--rail-inset);
+		left: var(--rail-inset);
+		width: var(--rail-w);
+		padding: 0;
+	}
+
+	.siteHeader .container {
+		height: 100%;
+		padding: 0;
+	}
+
+	.navBar {
+		flex-direction: column;
+		gap: 12px;
+		height: 100%;
+		padding: 20px 8px 12px;
+	}
+
+	.navBgFill {
+		border-radius: 32px;
+	}
+
+	.navBar .navLinks {
+		flex-direction: column;
+		align-items: stretch;
+		gap: clamp(0px, 1.2vh, 12px);
+		width: 100%;
+	}
+
+	.navBar .navLink {
+		flex-direction: column;
+		justify-content: center;
+		gap: 6px;
+		width: 100%;
+		min-height: 60px;
+		padding: 0 4px;
+		border-radius: var(--radius-sm);
+		font-size: 0.8125rem;
+		line-height: 1.2;
+	}
+
+	.navLinkIcon {
+		font-size: 1.25rem;
+	}
+
+	.navActions {
+		width: 100%;
+	}
+
+	.navBar .navCta {
+		width: 100%;
+		min-height: 48px;
+		padding: 6px 8px;
+		border-radius: 22px;
+		font-size: 0.8125rem;
+		line-height: 1.2;
+		text-align: center;
+		white-space: normal;
+	}
+
+	.navBar.hasNotch .navBubble {
+		display: grid;
+	}
+
+	/* The active icon slides out of the rail into the bubble */
+	.navBar.hasNotch .navLink[aria-current="true"] .navLinkIcon {
+		opacity: 0;
+		transform: translateX(18px);
+	}
+
+	/* Curved notch cut into the rail's right edge around the bubble.
+	   Notch: 27px radius (22px bubble + 5px gap), centre 10px outside the
+	   rail, with smooth fillets where it meets the edge. Layer 1 (notch) is
+	   XORed out of layer 2 (solid). */
+	.navBar.hasNotch .navBgFill {
+		--notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='112'%3E%3Cpath d='M40 14C40 24 39.3 29.9 33 35A27 27 0 0 0 33 77C39.3 82.1 40 88 40 98Z'/%3E%3C/svg%3E");
+		-webkit-mask-image: var(--notch), linear-gradient(#000, #000);
+		mask-image: var(--notch), linear-gradient(#000, #000);
+		-webkit-mask-size: 40px 112px, 100% 100%;
+		mask-size: 40px 112px, 100% 100%;
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-position: 100% calc(var(--notch-y) - 56px), 0 0;
+		mask-position: 100% calc(var(--notch-y) - 56px), 0 0;
+		-webkit-mask-composite: xor;
+		mask-composite: exclude;
+	}
+
+	/* Slide only after the first measurement (no fly-in on load) */
+	.navBar.isReady .navBubble {
+		transition: transform 520ms var(--ease-spring);
+	}
+
+	.navBar.isReady .navBgFill {
+		transition:
+			-webkit-mask-position 520ms var(--ease-spring),
+			mask-position 520ms var(--ease-spring);
+	}
+}
+
+/* Short windows: tighten the rail so every item still fits */
+@media (min-width: 1024px) and (max-height: 560px) {
+	.navBar {
+		gap: 4px;
+		padding-top: 8px;
+	}
+
+	.navBar .navLink {
+		gap: 2px;
+		min-height: 46px;
+	}
 }
 
 /* ------------------------------------------------------------------
@@ -597,7 +681,7 @@ main:focus {
 /* ------------------------------------------------------------------
    Responsive
    ------------------------------------------------------------------ */
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
 	.menuToggle {
 		display: inline-grid;
 	}

@@ -15,10 +15,6 @@ const Hero = () => {
 		<section id="intro" className="hero" aria-labelledby="hero-title">
 			<div className="container">
 				<div className="heroFrame">
-					<span className="orb orb1" aria-hidden="true" />
-					<span className="orb orb2" aria-hidden="true" />
-					<span className="orb orb3" aria-hidden="true" />
-
 					<div className="heroCopy">
 						<p className="heroBrand">
 							<span aria-hidden="true">{"//"}</span> {profile.brand}
@@ -77,10 +73,10 @@ const Hero = () => {
 								<div className="heroPortraitCircle">
 									<img
 										className="heroPortrait"
-										src={require("../images/headshot-hero.jpg")}
+										src={require("../images/headshot-cutout.webp")}
 										alt={`Portrait of ${profile.name}`}
-										width="900"
-										height="900"
+										width="800"
+										height="800"
 									/>
 								</div>
 								<div className="heroPortraitBack" aria-hidden="true" />

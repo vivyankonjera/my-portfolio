@@ -10,16 +10,16 @@ const NAV_ITEMS = [
 ];
 
 /*
- * Desktop: the active section is shown by a bubble that hangs below the bar,
- * sitting in a curved notch cut into the bar's bottom edge (an inverted
- * "tab bar" bubble). Both slide together to the active link. The bubble is
- * decorative; aria-current on the link carries the state.
- * Mobile: the regular dropdown menu, no bubble.
+ * Desktop (>=1024px): a vertical rail fixed to the left. The active section
+ * is shown by a bubble that sits in a curved notch cut into the rail's right
+ * edge; both slide together to the active link. The bubble is decorative;
+ * aria-current on the link carries the state.
+ * Smaller screens: a top bar with a dropdown menu, no bubble.
  */
 const Navbar = () => {
 	const [active, setActive] = useState("intro");
 	const [menuOpen, setMenuOpen] = useState(false);
-	const [notchX, setNotchX] = useState(null);
+	const [notchY, setNotchY] = useState(null);
 	const [ready, setReady] = useState(false);
 	const toggleRef = useRef(null);
 	const barRef = useRef(null);
@@ -40,8 +40,8 @@ const Navbar = () => {
 		return () => observer.disconnect();
 	}, []);
 
-	// Centre the notch + bubble under the active link's icon (the icon
-	// "drops" into the bubble; the label stays in the bar beside it).
+	// Line the notch + bubble up with the active link's icon (the icon slides
+	// out into the bubble; the label stays in the rail).
 	const measure = useCallback(() => {
 		const bar = barRef.current;
 		const link = linkRefs.current[active];
@@ -51,7 +51,7 @@ const Navbar = () => {
 		const box = target.getBoundingClientRect();
 		// Hidden (mobile menu closed) links measure as 0 wide: keep last position.
 		if (!box.width) return;
-		setNotchX(Math.round(box.left - barBox.left + box.width / 2));
+		setNotchY(Math.round(box.top - barBox.top + box.height / 2));
 	}, [active]);
 
 	useLayoutEffect(() => {
@@ -66,12 +66,12 @@ const Navbar = () => {
 	}, [measure]);
 
 	// Enable the slide transition only after the first position is set,
-	// so the bubble doesn't fly in from the left edge on page load.
+	// so the bubble doesn't fly in from the top on page load.
 	useEffect(() => {
-		if (notchX === null || ready) return undefined;
+		if (notchY === null || ready) return undefined;
 		const frame = requestAnimationFrame(() => setReady(true));
 		return () => cancelAnimationFrame(frame);
-	}, [notchX, ready]);
+	}, [notchY, ready]);
 
 	// Close the mobile menu with Escape and return focus to the toggle.
 	useEffect(() => {
@@ -93,9 +93,9 @@ const Navbar = () => {
 			<div className="container">
 				<nav
 					ref={barRef}
-					className={`navBar${notchX !== null ? " hasNotch" : ""}${ready ? " isReady" : ""}`}
+					className={`navBar${notchY !== null ? " hasNotch" : ""}${ready ? " isReady" : ""}`}
 					aria-label="Primary"
-					style={notchX !== null ? { "--notch-x": `${notchX}px` } : undefined}
+					style={notchY !== null ? { "--notch-y": `${notchY}px` } : undefined}
 				>
 					{/* Background layer: carries the notch mask and shadow so links aren't clipped */}
 					<span className="navBg" aria-hidden="true">
