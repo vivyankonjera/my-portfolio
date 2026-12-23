@@ -1,5 +1,5 @@
 {
-    "short_name": "vcf.",
+    "short_name": "VCF",
     "name": "veecodesforce",
     "icons": [
         {
@@ -20,6 +20,6 @@
     ],
     "start_url": ".",
     "display": "standalone",
-    "theme_color": "#1a1151",
-    "background_color": "#eef1f6"
+    "theme_color": "#2a2b2f",
+    "background_color": "#e9eaeb"
 }
