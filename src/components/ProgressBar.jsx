@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 
-// Decorative reading-progress bar. Uses transform (not width) to stay off the layout path.
 const ProgressBar = () => {
 	const barRef = useRef(null);
 

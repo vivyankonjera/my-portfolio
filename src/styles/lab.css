@@ -1,14 +1,14 @@
 /* ==================================================================
-   LAB: animated IDE writing + running LWC Jest tests
+   LAB
    ================================================================== */
 .ide {
 	/* IDE palette (dark) */
-	--ide-bg: #12101f;
-	--ide-panel: #171527;
-	--ide-raised: #1d1b31;
+	--ide-bg: #17181a;
+	--ide-panel: #1d1e21;
+	--ide-raised: #26272b;
 	--ide-line: rgba(255, 255, 255, 0.08);
 	--ide-text: #e6e8f5;
-	--ide-dim: #8d90ad;
+	--ide-dim: #9a9ca3;
 	--ide-green: #4ade80;
 	--ide-amber: #fbbf24;
 	--ide-lime: #d9f99d;
@@ -21,8 +21,8 @@
 	color: var(--ide-text);
 	border: 1px solid rgba(255, 255, 255, 0.06);
 	box-shadow:
-		0 40px 90px -40px rgba(15, 17, 48, 0.7),
-		0 0 0 1px rgba(15, 17, 48, 0.08);
+		0 40px 90px -40px rgba(20, 20, 23, 0.7),
+		0 0 0 1px rgba(20, 20, 23, 0.08);
 	font-family: var(--font-body);
 	font-size: 0.875rem;
 }
@@ -228,12 +228,10 @@
 	overflow: hidden;
 	font-family: var(--font-mono);
 	font-size: 0.8125rem;
-	/* Fade long lines at the right edge instead of a nested scrollbar */
 	mask-image: linear-gradient(90deg, #000 92%, transparent);
 	-webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
 }
 
-/* Scrolled by --scroll lines (set in JS) so the caret stays in view */
 .ideCodeInner {
 	transform: translateY(calc(var(--scroll) * var(--lh) * -1));
 	transition: transform var(--dur-slow) var(--ease-out);
@@ -250,7 +248,7 @@
 	flex: 0 0 48px;
 	padding-right: 16px;
 	text-align: right;
-	color: #4b4e6d;
+	color: #5f6167;
 	user-select: none;
 }
 
@@ -314,7 +312,7 @@
 	width: 44px;
 	height: 44px;
 	border-radius: 50%;
-	background: #12101f;
+	background: #17181a;
 	color: var(--ide-lime);
 	font-size: 1.25rem;
 }
@@ -390,7 +388,7 @@
 	height: 20px;
 	margin-top: 1px;
 	border-radius: 50%;
-	border: 2px solid #3a3d5c;
+	border: 2px solid #45474c;
 	font-size: 0.75rem;
 }
 

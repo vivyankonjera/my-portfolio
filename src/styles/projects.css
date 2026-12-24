@@ -1,12 +1,10 @@
 /* ==================================================================
-   PROJECTS — animated cards
+   PROJECTS
    ================================================================== */
 .projects {
 	position: relative;
 }
 
-/* Phones and tablets: cards keep a comfortable width and centre as a group.
-   Desktop: cards are a third of the row wide; a row with fewer cards centres. */
 .projectGrid {
 	--grid-gap: clamp(16px, 2.4vw, 28px);
 	display: grid;
@@ -22,8 +20,6 @@
 	}
 }
 
-/* Two project sections in a row (projects and demos, in either order):
-   close up the space between them. Doubled class beats .section in App.css. */
 .section.projects:has(+ .section.projects) {
 	padding-bottom: clamp(20px, 2.5vw, 32px);
 }
@@ -58,9 +54,9 @@
 	--card-accent: #78b0fd;
 }
 
-.theme-orange {
-	--card-bg: linear-gradient(165deg, #2b1104 0%, #6b2a0a 50%, #d9601a 150%);
-	--card-accent: #ffb27a;
+.theme-sky {
+	--card-bg: linear-gradient(165deg, #14222e 0%, #1e3040 50%, #8fc3dc 160%);
+	--card-accent: #a9d3e7;
 }
 
 .projectCard {
@@ -84,7 +80,7 @@
 .projectCard:hover,
 .projectCard:focus-within {
 	transform: translateY(-6px);
-	box-shadow: 0 30px 60px -28px rgba(15, 17, 48, 0.6);
+	box-shadow: 0 30px 60px -28px rgba(20, 20, 23, 0.6);
 }
 
 .projectHead {
@@ -146,8 +142,6 @@
 	color: rgba(255, 255, 255, 0.75);
 }
 
-/* Media with stacked "tab" layers peeking above the screenshot */
-/* Screenshot sits inside the card padding (no longer edge to edge) */
 .projectMedia {
 	position: relative;
 	margin-top: auto;
@@ -182,7 +176,6 @@
 	aspect-ratio: 16 / 10;
 	object-fit: cover;
 	object-position: left top;
-	/* Rounded all round with a 2px light frame (padding shows the background) */
 	padding: 2px;
 	border-radius: 18px;
 	background: rgba(255, 255, 255, 0.28);
@@ -206,7 +199,6 @@
 	transform: translateY(-4px) scale(1.02);
 }
 
-/* Placeholder card: dashed outline, framed panel instead of a screenshot */
 .projectCard.isPlaceholder {
 	padding-bottom: 24px;
 	outline: 2px dashed rgba(255, 255, 255, 0.35);
@@ -233,7 +225,6 @@
 	color: var(--card-accent);
 }
 
-/* Footer row: each button only shows when the project has that link */
 .projectActions {
 	display: flex;
 	flex-wrap: wrap;
@@ -242,9 +233,6 @@
 	margin: 20px 0 22px;
 }
 
-/* "View details": solid white pill in a footer strip below the screenshot,
-   on the card's own dark colour, so it has strong contrast on every theme
-   and lines up across cards. */
 .projectOpen {
 	white-space: nowrap;
 	text-decoration: none;
@@ -278,7 +266,7 @@
 }
 
 .projectOpen:hover {
-	background: #ffe3f3;
+	background: var(--color-pop-soft);
 	box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.65);
 }
 
@@ -286,7 +274,6 @@
 	transform: translate(2px, -2px) rotate(45deg);
 }
 
-/* "View site": outlined so "View details" stays the main action */
 .projectSite {
 	display: inline-flex;
 	align-items: center;
@@ -323,7 +310,6 @@
 	margin-top: clamp(32px, 5vw, 48px);
 }
 
-/* Card entrance: subtle scale + rise, staggered via --i */
 .js-motion .projectItem.reveal {
 	transform: translateY(28px) scale(0.97);
 }
@@ -331,7 +317,6 @@
 /* ==================================================================
    Responsive
    ================================================================== */
-/* Narrow laptops: three cards are ~250px wide, so tighten the insides */
 @media (min-width: 1024px) and (max-width: 1240px) {
 	.projectCard {
 		padding: 20px 18px 0;
@@ -351,7 +336,6 @@
 	}
 }
 
-/* Compact buttons so both fit on one line in a three-across card */
 @media (min-width: 1024px) and (max-width: 1320px) {
 	.projectOpen,
 	.projectSite {

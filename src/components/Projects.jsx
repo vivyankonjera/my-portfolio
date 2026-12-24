@@ -29,7 +29,6 @@ const StackIcons = ({ stack }) => (
 	</span>
 );
 
-// Client sites never show "View details", only "View site".
 const CLIENT_CONTEXT = "Client project";
 
 const PLACEHOLDER_TEXT = "To be added";
@@ -37,8 +36,6 @@ const PLACEHOLDER_TEXT = "To be added";
 const ProjectCard = ({ project, index }) => {
 	const detailsUrl = project.context === CLIENT_CONTEXT ? "" : project.repo;
 
-	// Placeholder: same card shape, with a framed "coming soon" panel in place
-	// of the screenshot and no buttons.
 	if (project.placeholder) {
 		return (
 			<li className="projectItem reveal" style={{ "--i": index }}>
@@ -149,7 +146,6 @@ const ProjectCard = ({ project, index }) => {
 	);
 };
 
-/* One layout for both project sections; `more` adds the GitHub link below. */
 const ProjectSection = ({ id, className, eyebrow, title, lead, items, more = false }) => {
 	const ref = useReveal({ threshold: 0.1 });
 	return (

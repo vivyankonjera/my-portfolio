@@ -3,6 +3,7 @@ import "./App.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Marketing from "./components/Marketing";
 import Experience from "./components/Experience";
 // LwcLab (animated LWC test IDE) is hidden for now; re-add the import and
 // <LwcLab /> below Experience to bring it back.
@@ -12,7 +13,6 @@ import TopButton from "./components/TopButton";
 import ProgressBar from "./components/ProgressBar";
 
 function App() {
-	// Entrance animations are opt-in: only enabled when motion is allowed.
 	useEffect(() => {
 		const query = window.matchMedia("(prefers-reduced-motion: reduce)");
 		const apply = () =>
@@ -34,6 +34,7 @@ function App() {
 			<main id="main" tabIndex="-1">
 				<Hero />
 				<About />
+				<Marketing />
 				<Experience />
 				<Projects />
 				<SalesforceDemos />

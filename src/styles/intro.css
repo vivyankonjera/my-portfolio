@@ -15,7 +15,7 @@
 	padding: clamp(32px, 5vw, 64px) clamp(24px, 5vw, 72px) 0;
 	border-radius: var(--radius-lg);
 	background:
-		radial-gradient(1200px 600px at 70% 120%, #e4e8f3 0%, transparent 60%),
+		radial-gradient(1200px 600px at 70% 120%, #dfe0e2 0%, transparent 60%),
 		var(--color-surface);
 	box-shadow: var(--shadow-lg);
 	border: 1px solid rgba(255, 255, 255, 0.9);
@@ -41,7 +41,7 @@
 }
 
 .heroBrand span {
-	color: var(--color-secondary);
+	color: var(--color-ink);
 }
 
 .heroTitle {
@@ -61,7 +61,7 @@
 	isolation: isolate;
 	display: inline-block;
 	width: fit-content;
-	font-size: clamp(4rem, 10vw, 8rem);
+	font-size: clamp(2.5rem, 10vw - 1.5rem, 6.5rem);
 	font-weight: 700;
 	line-height: 0.95;
 	text-transform: uppercase;
@@ -75,13 +75,9 @@
 	inset: 0;
 	z-index: -1;
 	color: transparent;
-	-webkit-text-stroke: 2px var(--color-secondary);
-	transform: translate(6px, 6px);
+	-webkit-text-stroke: 2px var(--color-pop);
+	transform: translate(min(4px, 0.06em), min(4px, 0.06em));
 	transition: transform var(--dur-slow) var(--ease-spring);
-}
-
-.heroFrame:hover .heroNameEcho {
-	transform: translate(10px, 9px);
 }
 
 .heroTagline {
@@ -119,7 +115,6 @@
 	padding-bottom: clamp(32px, 5vw, 64px);
 }
 
-/* Circular portrait (as in the original design) with a playful orbit ring */
 .heroPortraitWrap {
 	position: relative;
 	width: min(70%, 400px);
@@ -144,7 +139,6 @@
 	object-position: 50% 35%;
 }
 
-/* Orbits: two dashed rings, each carrying a "planet", spinning at different speeds */
 .heroOrbit {
 	position: absolute;
 	border-radius: 50%;
@@ -153,12 +147,12 @@
 
 .heroOrbitInner {
 	inset: -22px;
-	border: 2px dashed #c9cfdd;
+	border: 2px dashed #bfc1c5;
 }
 
 .heroOrbitOuter {
 	inset: -58px;
-	border: 1.5px dashed #d8dce7;
+	border: 1.5px dashed #cdcfd2;
 }
 
 .heroOrbit::after {
@@ -169,7 +163,6 @@
 	box-shadow: 0 0 0 4px var(--color-surface);
 }
 
-/* Small magenta planet, starting on the left */
 .heroOrbitInner::after {
 	top: 50%;
 	left: 0;
@@ -177,12 +170,11 @@
 	height: 14px;
 	background: radial-gradient(
 		circle at 35% 30%,
-		#ff9ed6,
+		#ff9a52,
 		var(--color-secondary) 70%
 	);
 }
 
-/* Larger blue/violet planet, starting top-right (45°) */
 .heroOrbitOuter::after {
 	top: 14.64%;
 	left: 85.36%;
@@ -190,40 +182,16 @@
 	height: 24px;
 	background: radial-gradient(
 		circle at 35% 30%,
-		#c4b5fd,
-		#8b5cf6 45%,
-		#2f5bff 100%
+		#8b8d93,
+		#4a4c52 45%,
+		#1f2023 100%
 	);
 	box-shadow:
 		0 0 0 4px var(--color-surface),
-		0 6px 14px -4px rgba(47, 91, 255, 0.5);
+		0 6px 14px -4px rgba(20, 20, 23, 0.5);
 }
 
-/*
- * Page-load intro (CSS-only, transform/opacity only):
- *  Whole sequence lasts ~2.05s.
- *  1. The portrait card shows its gradient back while the planets spin in,
- *     then makes a single flip in the final 400ms to reveal the photo at
- *     2.05s, exactly when the outer planet settles to its default speed
- *     (250ms delay + 1800ms sweep). Keep these in sync if timings change.
- *  2. Each planet spins in quickly (3/4 turn) and decelerates. The sweep's
- *     easing is tuned so its END velocity equals the default spin speed:
- *       end velocity = turn angle x (1 - y2) / (1 - x2) / duration
- *       inner: 270deg x (0.05 / 0.45) / 1.5s  = 20 deg/s  (= 360deg / 18s)
- *       outer: 270deg x (0.026 / 0.45) / 1.8s = ~8.6 deg/s (= 360deg / 42s)
- *     So the hand-off to the continuous spin has no visible change of pace.
- *     (If you change a duration, scale the turn angle by the same factor.)
- *  3. The outer planet is staggered 100ms after the inner one.
- * Gated on no-preference so reduced-motion visitors get a static layout.
- */
-/*
- * Intro timeline (~1.75s): the orbits sweep in and settle into their slow
- * spin while the portrait fades up. Each orbit's easing ends at its spin
- * speed, so the hand-off is seamless (curve end slope = spin speed x
- * duration / 270deg).
- */
 @media (prefers-reduced-motion: no-preference) {
-	/* Slow fade, finishing as the outer orbit settles */
 	.heroPortraitCircle {
 		animation: portraitIn 1100ms cubic-bezier(0.33, 0, 0.2, 1) 650ms both;
 	}
@@ -232,7 +200,6 @@
 		will-change: transform;
 	}
 
-	/* 20deg/s spin (360deg / 18s) */
 	.heroOrbitInner {
 		animation:
 			heroFade 350ms var(--ease-out) 100ms both,
@@ -240,7 +207,6 @@
 			spin 18s linear 1400ms infinite;
 	}
 
-	/* 8.6deg/s spin (360deg / 42s) */
 	.heroOrbitOuter {
 		animation:
 			heroFade 350ms var(--ease-out) 200ms both,
@@ -277,7 +243,6 @@
 	}
 }
 
-/* Certification badge, pinned to the hero's bottom-right */
 .heroChip {
 	display: flex;
 	align-items: center;
@@ -305,7 +270,6 @@
 	color: var(--color-muted);
 }
 
-/* Pinned to the hero frame's bottom-right corner (offsets cancel the frame padding) */
 .heroBadge {
 	position: absolute;
 	right: calc(clamp(24px, 5vw, 72px) * -1 + 24px);
@@ -332,19 +296,12 @@
 /* ==================================================================
    ABOUT
    ================================================================== */
-.gradientText {
-	background: var(--color-secondary);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-}
-
-/* Gradient text fails contrast in forced-colors; fall back to plain text */
-@media (forced-colors: active) {
-	.gradientText {
-		color: CanvasText;
-		background: none;
-	}
+.markText {
+	padding: 0 0.12em;
+	margin: 0 -0.12em;
+	background: var(--gradient-marker);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
 }
 
 .aboutGrid {
@@ -375,15 +332,15 @@
 
 .statGrid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
 }
 
 .statCard {
 	display: flex;
-	flex-direction: column;
-	gap: 6px;
-	padding: 20px 16px;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
 	border-radius: var(--radius-md);
 	background: var(--color-card);
 	box-shadow: var(--shadow-sm);
@@ -391,21 +348,15 @@
 
 .statValue {
 	font-family: var(--font-display);
-	font-size: clamp(2rem, 4vw, 2.5rem);
+	font-size: 1.75rem;
 	font-weight: 700;
 	line-height: 1;
-	color: var(--color-secondary);
+	color: var(--color-ink);
 	font-variant-numeric: tabular-nums;
 }
 
-/* Text-based stat (e.g. the stack) needs a smaller size than the numbers */
-.statValueText {
-	font-size: clamp(1rem, 1.6vw, 1.125rem);
-	line-height: 1.3;
-}
-
 .statLabel {
-	font-size: 0.875rem;
+	font-size: 0.8125rem;
 	line-height: 1.35;
 	color: var(--color-ink-2);
 }
@@ -425,6 +376,59 @@
 	text-transform: uppercase;
 	color: var(--color-muted);
 	margin-bottom: 16px;
+}
+
+.trailHeader {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.trailLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 10px 0;
+	margin: -10px 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.trailLink:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--color-pop);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+
+.trailBody {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: clamp(16px, 2vw, 28px);
+}
+
+.trailBadge {
+	width: clamp(92px, 9vw, 116px);
+	flex-shrink: 0;
+}
+
+.trailStats {
+	display: flex;
+	flex: 1 1 140px;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.trailValue {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 1.375rem;
+	font-weight: 700;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
 }
 
 .certList {
@@ -457,49 +461,12 @@
 	color: var(--color-muted);
 }
 
-.chipList {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-}
-
-.chip {
-	display: inline-flex;
-	align-items: center;
-	min-height: 32px;
-	padding: 4px 12px;
-	border-radius: var(--radius-pill);
-	background: var(--color-bg);
-	color: var(--color-ink);
-	font-size: 0.875rem;
-	font-weight: 500;
-	line-height: 1.3;
-}
-
 /* ==================================================================
    Responsive
    ================================================================== */
 @media (min-width: 1024px) {
-	/* Line the hero card up with the top of the side rail */
 	.hero {
 		padding-top: 16px;
-	}
-}
-
-/* Narrow laptops: the side rail takes some width, so stack the stat cards */
-@media (min-width: 1024px) and (max-width: 1240px) {
-	.statGrid {
-		grid-template-columns: 1fr;
-	}
-
-	.statCard {
-		flex-direction: row;
-		align-items: center;
-		gap: 16px;
-	}
-
-	.statValue:not(.statValueText) {
-		min-width: 2.2ch;
 	}
 }
 
@@ -510,14 +477,12 @@
 		padding-top: 24px;
 	}
 
-	/* Mobile: headshot (with orbits + badge) first, then the intro text */
 	.heroVisual {
 		order: -1;
 		flex-direction: column;
 		align-items: center;
 		gap: 56px;
 		min-height: 0;
-		/* room for the outer orbit, which extends 42px beyond the portrait */
 		padding: 52px 0 0;
 	}
 
@@ -537,7 +502,6 @@
 		inset: -42px;
 	}
 
-	/* Badge sits under the portrait, right-aligned */
 	.heroBadge {
 		position: static;
 		align-self: flex-end;
@@ -551,19 +515,5 @@
 @media (max-width: 560px) {
 	.heroActions .btn {
 		flex: 1 1 auto;
-	}
-
-	.statGrid {
-		grid-template-columns: 1fr;
-	}
-
-	.statCard {
-		flex-direction: row;
-		align-items: center;
-		gap: 16px;
-	}
-
-	.statValue {
-		min-width: 2.2ch;
 	}
 }

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LuBriefcase, LuHome, LuLayers, LuMenu, LuSend, LuUser, LuX } from "react-icons/lu";
+import Logo from "./Logo";
 
 const NAV_ITEMS = [
 	{ id: "intro", label: "Home", Icon: LuHome },
@@ -9,13 +10,8 @@ const NAV_ITEMS = [
 	{ id: "contact", label: "Contact", Icon: LuSend },
 ];
 
-/*
- * Desktop (>=1024px): a vertical rail fixed to the left. The active section
- * is shown by a bubble that sits in a curved notch cut into the rail's right
- * edge; both slide together to the active link. The bubble is decorative;
- * aria-current on the link carries the state.
- * Smaller screens: a top bar with a dropdown menu, no bubble.
- */
+const SECTION_LINK = { marketing: "about" };
+
 const Navbar = () => {
 	const [active, setActive] = useState("intro");
 	const [menuOpen, setMenuOpen] = useState(false);
@@ -25,13 +21,16 @@ const Navbar = () => {
 	const barRef = useRef(null);
 	const linkRefs = useRef({});
 
-	// Highlight the section currently in the middle of the viewport.
 	useEffect(() => {
-		const sections = NAV_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean);
+		const sections = [...NAV_ITEMS.map(({ id }) => id), ...Object.keys(SECTION_LINK)]
+			.map((id) => document.getElementById(id))
+			.filter(Boolean);
 		const observer = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
-					if (entry.isIntersecting) setActive(entry.target.id);
+					if (entry.isIntersecting) {
+						setActive(SECTION_LINK[entry.target.id] || entry.target.id);
+					}
 				});
 			},
 			{ rootMargin: "-45% 0px -50% 0px" },
@@ -40,8 +39,6 @@ const Navbar = () => {
 		return () => observer.disconnect();
 	}, []);
 
-	// Line the notch + bubble up with the active link's icon (the icon slides
-	// out into the bubble; the label stays in the rail).
 	const measure = useCallback(() => {
 		const bar = barRef.current;
 		const link = linkRefs.current[active];
@@ -49,7 +46,6 @@ const Navbar = () => {
 		const target = link.querySelector(".navLinkIcon") || link;
 		const barBox = bar.getBoundingClientRect();
 		const box = target.getBoundingClientRect();
-		// Hidden (mobile menu closed) links measure as 0 wide: keep last position.
 		if (!box.width) return;
 		setNotchY(Math.round(box.top - barBox.top + box.height / 2));
 	}, [active]);
@@ -60,20 +56,16 @@ const Navbar = () => {
 
 	useEffect(() => {
 		window.addEventListener("resize", measure);
-		// Re-measure once web fonts have loaded (label widths change).
 		if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 		return () => window.removeEventListener("resize", measure);
 	}, [measure]);
 
-	// Enable the slide transition only after the first position is set,
-	// so the bubble doesn't fly in from the top on page load.
 	useEffect(() => {
 		if (notchY === null || ready) return undefined;
 		const frame = requestAnimationFrame(() => setReady(true));
 		return () => cancelAnimationFrame(frame);
 	}, [notchY, ready]);
 
-	// Close the mobile menu with Escape and return focus to the toggle.
 	useEffect(() => {
 		if (!menuOpen) return undefined;
 		const onKey = (event) => {
@@ -97,7 +89,6 @@ const Navbar = () => {
 					aria-label="Primary"
 					style={notchY !== null ? { "--notch-y": `${notchY}px` } : undefined}
 				>
-					{/* Background layer: carries the notch mask and shadow so links aren't clipped */}
 					<span className="navBg" aria-hidden="true">
 						<span className="navBgFill" />
 					</span>
@@ -105,8 +96,8 @@ const Navbar = () => {
 						<ActiveIcon key={active} className="navBubbleIcon" />
 					</span>
 
-					<a href="#intro" className="logo" aria-label="VCF, back to top">
-						vcf<span aria-hidden="true">.</span>
+					<a href="#intro" className="logo" aria-label="VEECODESFORCE, back to top">
+						<Logo className="logoMark" />
 					</a>
 
 					<ul id="primary-menu" className={`navLinks${menuOpen ? " isOpen" : ""}`}>

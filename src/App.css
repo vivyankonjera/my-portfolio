@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "./styles/intro.css";
+@import "./styles/marketing.css";
 @import "./styles/experience.css";
 @import "./styles/lab.css";
 @import "./styles/projects.css";
@@ -9,25 +10,31 @@
    Design tokens
    ------------------------------------------------------------------ */
 :root {
-	/* Surfaces */
-	--color-bg: #eef1f6;
-	--color-surface: #f8fafc;
+	/* Surfaces: light greys */
+	--color-bg: #e9eaeb;
+	--color-surface: #f4f4f5;
 	--color-card: #ffffff;
-	--color-line: #dde2ec;
+	--color-line: #d9dadc;
 
-	/* Text */
-	--color-ink: #0f1130;
-	--color-ink-2: #3d4263;
-	--color-muted: #585d7c;
+	/* Text: dark greys */
+	--color-ink: #1f2023;
+	--color-ink-2: #45474c;
+	--color-muted: #5f6167;
 
-	/* Brand (kept from the original palette) */
-	--color-primary: #0f1130;
-	--color-secondary: #b21475;
-	--color-secondary-ink: #8f0f5e;
-	--color-tertiary: #1a1151;
-	--color-blue: #2f55e4;
+	--color-primary: #1f2023;
+	--color-tertiary: #2a2b2f;
+	--color-secondary: #ff8a3d;
+	--color-secondary-soft: #fbeef6;
+	--color-on-secondary: #ffffff;
+	--color-pop: #ff8a3d;
+	--color-on-pop: #1f2023;
+	--color-pop-hover: #ffa366;
+	--color-pop-soft: #ffc79a;
+	--color-focus: #1f2023;
 	--color-on-dark: #ffffff;
-	--gradient-brand: linear-gradient(135deg, #ff4fb3 0%, #8b5cf6 50%, #2f5bff 100%);
+	--gradient-brand: linear-gradient(135deg, #d4237f 0%, #ff8a3d 100%);
+	--gradient-marker: linear-gradient(90deg, #ffc79a, #ff9a52) 0 88% / 100% 36%
+		no-repeat;
 
 	/* Type */
 	--font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -39,10 +46,12 @@
 	--radius-md: 20px;
 	--radius-lg: 32px;
 	--radius-pill: 999px;
-	--shadow-sm: 0 1px 2px rgba(31, 38, 80, 0.06), 0 4px 12px -4px rgba(31, 38, 80, 0.1);
-	--shadow-md: 0 2px 6px rgba(31, 38, 80, 0.06), 0 20px 50px -24px rgba(31, 38, 80, 0.28);
-	--shadow-lg: 0 30px 80px -30px rgba(31, 38, 80, 0.35);
-	--shadow-brand: 0 12px 28px -10px rgba(178, 20, 117, 0.55);
+	--shadow-sm:
+		0 1px 2px rgba(20, 20, 23, 0.06), 0 4px 12px -4px rgba(20, 20, 23, 0.1);
+	--shadow-md:
+		0 2px 6px rgba(20, 20, 23, 0.06), 0 20px 50px -24px rgba(20, 20, 23, 0.28);
+	--shadow-lg: 0 30px 80px -30px rgba(20, 20, 23, 0.35);
+	--shadow-brand: 0 12px 28px -10px rgba(255, 138, 61, 0.6);
 
 	/* Layout */
 	--container: 1180px;
@@ -126,7 +135,7 @@ h4 {
 }
 
 :focus-visible {
-	outline: 3px solid var(--color-blue);
+	outline: 3px solid var(--color-focus);
 	outline-offset: 3px;
 	border-radius: 6px;
 }
@@ -174,7 +183,7 @@ main:focus {
 }
 
 .section {
-	padding: clamp(56px, 7vw, 96px) 0;
+	padding: clamp(56px, 7vw, 24px) 0;
 }
 
 .sectionHeader {
@@ -196,7 +205,7 @@ main:focus {
 	font-size: 0.8125rem;
 	font-weight: 600;
 	letter-spacing: 0.04em;
-	color: var(--color-secondary);
+	color: var(--color-ink-2);
 	margin-bottom: 12px;
 }
 
@@ -261,13 +270,13 @@ main:focus {
 }
 
 .btnPrimary {
-	background: var(--color-secondary);
-	color: var(--color-on-dark);
+	background: var(--color-pop);
+	color: var(--color-on-pop);
 	box-shadow: var(--shadow-brand);
 }
 
 .btnPrimary:hover {
-	background: var(--color-secondary-ink);
+	background: var(--color-pop-hover);
 	transform: translateY(-2px);
 }
 
@@ -278,7 +287,8 @@ main:focus {
 }
 
 .btnGhost:hover {
-	color: var(--color-secondary);
+	background: var(--color-pop-soft);
+	color: var(--color-ink);
 	transform: translateY(-2px);
 	box-shadow: var(--shadow-md);
 }
@@ -296,20 +306,22 @@ main:focus {
 	text-decoration: none;
 	transition:
 		transform var(--dur-fast) var(--ease-out),
+		background-color var(--dur-base) var(--ease-out),
 		color var(--dur-base) var(--ease-out),
 		box-shadow var(--dur-base) var(--ease-out);
 }
 
 .iconBtn:hover {
-	color: var(--color-secondary);
+	background: var(--color-pop-soft);
+	color: var(--color-ink);
 	transform: translateY(-2px);
 	box-shadow: var(--shadow-md);
 }
 
 .iconBtn.isPrimary {
-	background: var(--color-blue);
-	color: var(--color-on-dark);
-	box-shadow: 0 10px 24px -10px rgba(47, 85, 228, 0.7);
+	background: var(--color-pop);
+	color: var(--color-on-pop);
+	box-shadow: var(--shadow-brand);
 }
 
 /* ------------------------------------------------------------------
@@ -335,14 +347,12 @@ main:focus {
 	padding: 0 8px 0 20px;
 }
 
-/* Bar background lives on its own layer so the notch mask (and the shadow,
-   which follows the masked shape via drop-shadow) never clips the links. */
 .navBg {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	/* Soft shadow + crisp 1px edge, both following the notch so it reads on white */
-	filter: drop-shadow(0 6px 14px rgba(31, 38, 80, 0.12)) drop-shadow(0 1px 1px rgba(31, 38, 80, 0.1));
+	filter: drop-shadow(0 6px 14px rgba(20, 20, 23, 0.12))
+		drop-shadow(0 1px 1px rgba(20, 20, 23, 0.1));
 	pointer-events: none;
 }
 
@@ -350,16 +360,13 @@ main:focus {
 	position: absolute;
 	inset: 0;
 	border-radius: var(--radius-pill);
-	/* Navy bar so the notch reads clearly against the light page */
 	background: var(--color-tertiary);
 }
 
-/* Blue focus ring is too dark on the navy bar */
 .navBar :focus-visible {
 	outline-color: #ffffff;
 }
 
-/* Bubble that pops out of the rail beside the active link (desktop only) */
 .navBubble {
 	position: absolute;
 	top: 0;
@@ -370,10 +377,10 @@ main:focus {
 	width: var(--bubble);
 	height: var(--bubble);
 	border-radius: 50%;
-	background: #ff7ac6;
-	color: var(--color-tertiary);
+	background: #ffaf7a;
+	color: var(--color-on-pop);
 	font-size: 1.25rem;
-	box-shadow: 0 10px 22px -8px rgba(255, 122, 198, 0.7);
+	box-shadow: 0 10px 22px -8px rgba(255, 138, 61, 0.7);
 	transform: translateY(calc(var(--notch-y) - var(--bubble) / 2));
 	pointer-events: none;
 }
@@ -390,23 +397,28 @@ main:focus {
 }
 
 .logo {
-	font-family: var(--font-display);
-	font-size: 1.5rem;
-	font-weight: 700;
-	letter-spacing: -0.04em;
-	color: var(--color-ink);
-	text-decoration: none;
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
+	min-width: 44px;
 	min-height: 44px;
+	color: white;
+	text-decoration: none;
 }
 
-.logo span {
-	color: #ff7ac6;
+.logoMark {
+	display: block;
+	width: 38px;
+	height: auto;
+	transition: transform var(--dur-base) var(--ease-spring);
 }
 
-.navBar .logo {
-	color: var(--color-on-dark);
+.logoDot {
+	fill: var(--color-pop);
+}
+
+.logo:hover .logoMark {
+	transform: translateY(-2px) rotate(-4deg);
 }
 
 .navLinks {
@@ -457,7 +469,6 @@ main:focus {
 	padding: 0 20px;
 }
 
-/* White pill CTA on the navy bar */
 .navBar .navCta {
 	background: var(--color-card);
 	color: var(--color-tertiary);
@@ -465,7 +476,7 @@ main:focus {
 }
 
 .navBar .navCta:hover {
-	background: #ffe3f3;
+	background: var(--color-pop-soft);
 }
 
 .menuToggle {
@@ -482,13 +493,11 @@ main:focus {
 	background: rgba(255, 255, 255, 0.12);
 }
 
-/* ---- Desktop: vertical rail on the left ---------------------------- */
 @media (min-width: 1024px) {
 	:root {
-		--nav-h: 0px; /* nothing pinned to the top any more */
+		--nav-h: 0px;
 		--rail-w: 104px;
 		--rail-inset: 16px;
-		/* rail + the 32px the bubble sticks out of it */
 		--rail-space: calc(var(--rail-inset) + var(--rail-w) + 32px);
 	}
 
@@ -521,6 +530,10 @@ main:focus {
 		border-radius: 32px;
 	}
 
+	.logoMark {
+		width: 48px;
+	}
+
 	.navBar .navLinks {
 		flex-direction: column;
 		align-items: stretch;
@@ -550,44 +563,56 @@ main:focus {
 
 	.navBar .navCta {
 		width: 100%;
-		min-height: 48px;
-		padding: 6px 8px;
-		border-radius: 22px;
-		font-size: 0.8125rem;
-		line-height: 1.2;
+		min-height: 60px;
+		padding: 8px 6px;
+		border: 2px solid #ffffff;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: #ffffff;
+		font-size: 0.9375rem;
+		font-weight: 700;
+		line-height: 1.15;
 		text-align: center;
 		white-space: normal;
+	}
+
+	.navBar .navCta:hover {
+		border-color: var(--color-pop);
+		background: var(--color-pop);
+		color: var(--color-on-pop);
 	}
 
 	.navBar.hasNotch .navBubble {
 		display: grid;
 	}
 
-	/* The active icon slides out of the rail into the bubble */
 	.navBar.hasNotch .navLink[aria-current="true"] .navLinkIcon {
 		opacity: 0;
 		transform: translateX(18px);
 	}
 
-	/* Curved notch cut into the rail's right edge around the bubble.
-	   Notch: 27px radius (22px bubble + 5px gap), centre 10px outside the
-	   rail, with smooth fillets where it meets the edge. Layer 1 (notch) is
-	   XORed out of layer 2 (solid). */
 	.navBar.hasNotch .navBgFill {
 		--notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='112'%3E%3Cpath d='M40 14C40 24 39.3 29.9 33 35A27 27 0 0 0 33 77C39.3 82.1 40 88 40 98Z'/%3E%3C/svg%3E");
 		-webkit-mask-image: var(--notch), linear-gradient(#000, #000);
 		mask-image: var(--notch), linear-gradient(#000, #000);
-		-webkit-mask-size: 40px 112px, 100% 100%;
-		mask-size: 40px 112px, 100% 100%;
+		-webkit-mask-size:
+			40px 112px,
+			100% 100%;
+		mask-size:
+			40px 112px,
+			100% 100%;
 		-webkit-mask-repeat: no-repeat;
 		mask-repeat: no-repeat;
-		-webkit-mask-position: 100% calc(var(--notch-y) - 56px), 0 0;
-		mask-position: 100% calc(var(--notch-y) - 56px), 0 0;
+		-webkit-mask-position:
+			100% calc(var(--notch-y) - 56px),
+			0 0;
+		mask-position:
+			100% calc(var(--notch-y) - 56px),
+			0 0;
 		-webkit-mask-composite: xor;
 		mask-composite: exclude;
 	}
 
-	/* Slide only after the first measurement (no fly-in on load) */
 	.navBar.isReady .navBubble {
 		transition: transform 520ms var(--ease-spring);
 	}
@@ -599,7 +624,6 @@ main:focus {
 	}
 }
 
-/* Short windows: tighten the rail so every item still fits */
 @media (min-width: 1024px) and (max-height: 560px) {
 	.navBar {
 		gap: 4px;
@@ -625,7 +649,11 @@ main:focus {
 
 #progressBar {
 	height: 100%;
-	background: var(--gradient-brand);
+	background: linear-gradient(
+		90deg,
+		var(--color-secondary) 0%,
+		var(--color-pop) 100%
+	);
 	transform-origin: left center;
 }
 
@@ -650,7 +678,7 @@ main:focus {
 }
 
 /* ------------------------------------------------------------------
-   Scroll reveal (only when motion is allowed; see App.jsx)
+   Scroll reveal
    ------------------------------------------------------------------ */
 .js-motion .reveal {
 	opacity: 0;
@@ -703,7 +731,6 @@ main:focus {
 		transform: none;
 	}
 
-	/* Dropdown panel is light, so links go back to dark text + blue focus */
 	.navLink {
 		gap: 10px;
 		min-height: 48px;
@@ -717,7 +744,7 @@ main:focus {
 	}
 
 	.navBar .navLinks :focus-visible {
-		outline-color: var(--color-blue);
+		outline-color: var(--color-focus);
 	}
 
 	.navLink::after {
@@ -734,8 +761,8 @@ main:focus {
 	}
 
 	.navLink[aria-current="true"] {
-		background: #fbeef6;
-		color: var(--color-secondary);
+		background: var(--color-secondary-soft);
+		color: var(--color-ink);
 	}
 
 	.navLink[aria-current="true"]::after {

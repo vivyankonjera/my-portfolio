@@ -1,0 +1,88 @@
+/* ==================================================================
+   MARKETING
+   ================================================================== */
+.marketingGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	gap: clamp(32px, 6vw, 80px);
+	align-items: center;
+}
+
+.marketingCopy {
+	order: 1;
+}
+
+.mediaStack {
+	position: relative;
+	width: 100%;
+	max-width: 480px;
+	margin: 0 auto;
+	aspect-ratio: 1 / 1.08;
+}
+
+.mediaCard {
+	position: absolute;
+	overflow: hidden;
+	border-radius: 22px;
+	box-shadow: var(--shadow-lg);
+	transition: rotate 700ms var(--ease-out) 200ms;
+}
+
+.mediaCard > svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.mediaCardBack {
+	top: 5%;
+	left: 7%;
+	width: 62%;
+	rotate: -9deg;
+}
+
+.mediaCardFront {
+	right: 3%;
+	bottom: 4%;
+	width: 60%;
+	border: 2px solid var(--color-card);
+	rotate: 8deg;
+}
+
+.js-motion .marketing:not(.is-visible) .mediaCard {
+	rotate: 0deg;
+}
+
+.mockDisplay {
+	font-family: var(--font-display);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	fill: var(--color-ink);
+}
+
+.mockStrong {
+	font-family: var(--font-body);
+	font-weight: 600;
+	fill: var(--color-ink);
+}
+
+.mockMuted {
+	font-family: var(--font-body);
+	fill: var(--color-muted);
+}
+
+.mockOnDark {
+	font-family: var(--font-body);
+	font-weight: 500;
+	fill: #ffffff;
+}
+
+@media (max-width: 900px) {
+	.marketingGrid {
+		grid-template-columns: 1fr;
+	}
+
+	.marketingCopy {
+		order: 0;
+	}
+}

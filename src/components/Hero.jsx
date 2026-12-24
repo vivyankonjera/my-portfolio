@@ -35,10 +35,7 @@ const Hero = () => {
 								({profile.brand}), {profile.role}
 							</span>
 						</h1>
-						<p className="heroTagline">
-							<span className="heroTaglineMark">{profile.tagline}.</span>{" "}
-							{profile.summary}
-						</p>
+						<p className="heroTagline">{profile.summary}</p>
 
 						<div className="heroActions">
 							<a href="#projects" className="btn btnPrimary">
@@ -65,7 +62,6 @@ const Hero = () => {
 
 					<div className="heroVisual">
 						<div className="heroPortraitWrap">
-							{/* Two "planets" on orbits of different sizes and speeds */}
 							<span className="heroOrbit heroOrbitInner" aria-hidden="true" />
 							<span className="heroOrbit heroOrbitOuter" aria-hidden="true" />
 							<div className="heroPortraitCircle">

@@ -1,16 +1,12 @@
-/*
- * Site content — single source of truth.
- *
- * Every fact here comes from the existing site or its git history.
- */
-
 import adminBadge from "../images/2025-03_Badge_SF-Certified_Platform-Admin_High-Res.png";
 import accountEngagementBadge from "../images/2023-07_Badge_SF-Certified_MC-AE-Specialist_High-Res.png";
 import aiAssociateBadge from "../images/2023-07_Badge_SF-Certified_AI-Associate_High-Res.png";
-import simpalaLogo from "../images/Simpala-Logo.jpeg";
-import marcloudLogo from "../images/Marcloud-Logo.jpeg";
-import ricsLogo from "../images/RICS-LOGO.png";
-import bootsLogo from "../images/Boots-UK-Logo.png";
+import expeditionerBadge from "../images/trailhead-expeditioner.png";
+import simpalaLogo from "../images/companies/simpala.svg";
+import marcloudLogo from "../images/companies/marcloud.svg";
+import ricsLogo from "../images/companies/rics.svg";
+import bootsLogo from "../images/companies/boots.svg";
+import xeroLogo from "../images/companies/xero.svg";
 import nivaShot from "../images/NIVA.png";
 import ticketlyShot from "../images/ticketly.png";
 import frugalShot from "../images/fdeskmob.png";
@@ -19,7 +15,6 @@ export const profile = {
 	displayName: "Vcf",
 	brand: "VEECODESFORCE",
 	tagline: "Salesforce, engineered right",
-	// How you describe yourself today (past job titles stay as they were in `experience`)
 	role: "Salesforce Developer",
 	summary:
 		"Salesforce developer building on the platform with Apex, Lightning Web Components, JavaScript and SQL, backed by 3+ years delivering Salesforce and Marketing Cloud solutions.",
@@ -33,19 +28,23 @@ export const links = {
 
 export const about = {
 	paragraphs: [
-		"I’m a Salesforce developer with over three years of hands-on experience. I build with Apex, Lightning Web Components and SOQL/SQL to extend Salesforce where standard functionality falls short, and I’m comfortable across the stack, from JavaScript and HTML/CSS through to data.",
-		"My work spans end-to-end delivery: data modelling, integrations, automation and reporting on Salesforce Core, alongside Marketing Cloud and Account Engagement. I work across solution design and build so implementations stay maintainable, performant and ready to scale.",
-		"Before Salesforce, I hand-coded HTML, CSS and JavaScript templates and landing pages for brands like Boots UK, and I’ve built full-stack apps with React, PHP and MySQL.",
+		"Salesforce solutions tailored to your team, extending standard functionality with a flow first approach, custom Apex(where necessary). No software is ever error free, so my approach is to constanstly test and reiterate.",
+		"From data modelling and integrations to automation and reporting, I work to create maintainable, high-performing solutions that grow with business needs. A constant learner and adept problem solver, I enjoy finding thoughtful ways to make systems work better for the people who use them.",
 	],
 	stats: [
-		{ value: "3+", label: "years hands-on Salesforce delivery" },
+		{ value: "3+", label: "years of Salesforce delivery" },
 		{ value: "3", label: "Salesforce certifications" },
-		{
-			value: "Apex · LWC · JS · SQL",
-			label: "core development stack",
-			isText: true,
-		},
 	],
+	// From your Trailhead profile, December 2026: update these as they grow
+	trailhead: {
+		rank: "Expeditioner",
+		image: expeditionerBadge,
+		stats: [
+			{ value: "71", label: "Badges" },
+			{ value: "73,825", label: "Points" },
+			{ value: "9", label: "Trails" },
+		],
+	},
 	certifications: [
 		{
 			name: "Salesforce Certified Platform Administrator",
@@ -62,84 +61,57 @@ export const about = {
 	],
 };
 
+export const marketing = {
+	paragraphs: [
+		"Alongside development, I build and automate email marketing that reaches customers at the right time, from one-off campaigns to lead-nurturing journeys in Marketing Cloud and Account Engagement (Pardot).",
+		"Crafting polished, on-brand emails and landing pages, balancing accessibility, deliverability and design. Content is personalised for each reader, and lead activity is connected to Salesforce(Or your CRM of choice) so sales teams know who to follow up with.",
+	],
+};
+
 export const experience = [
 	{
 		id: "simpala",
 		company: "Simpala",
 		role: "Salesforce Technical Consultant",
 		logo: simpalaLogo,
-		summary:
-			"Apex and Lightning Web Component customisations, Salesforce Core administration and automation, plus Marketing Cloud and Account Engagement delivery.",
-		description:
-			"Customised Salesforce instances using Apex and Lightning Web Components (LWC) to meet unique client requirements. Managed Salesforce Core administration, including user management, data integrity and process automation, and created dashboards and reports to deliver actionable business insights. Delivered marketing automation, lead nurturing and campaign optimisation across Marketing Cloud and Account Engagement (Pardot), building campaigns with Email Studio, Journey Builder, Automation Studio and Content Builder, and developing AMPscript-based dynamic personalisation.",
-		tools: [
-			"Apex",
-			"LWC",
-			"Salesforce Core",
-			"Marketing Cloud",
-			"Account Engagement",
-			"AMPscript",
-		],
+		logoHeight: 86,
 	},
 	{
 		id: "marcloud",
 		company: "Marcloud Consulting",
 		role: "Account Engagement Consultant",
 		logo: marcloudLogo,
-		summary:
-			"HTML, CSS and JavaScript templates and landing pages, plus Account Engagement automation integrated with Salesforce Core.",
-		description:
-			"Built dynamic email templates and landing pages using HTML, CSS and JavaScript, aligned with brand guidelines and campaign objectives. Integrated Account Engagement with Salesforce Core to enable accurate lead tracking, seamless data flow and actionable reporting for sales teams. Developed automation rules, completion actions and segmentation lists to streamline lead qualification and assignment, and built Engagement Studio programs for personalised, multi-touch journeys.",
-		tools: [
-			"HTML",
-			"CSS",
-			"JavaScript",
-			"Account Engagement",
-			"Engagement Studio",
-		],
+		logoHeight: 78,
 	},
 	{
 		id: "rics",
 		company: "RICS",
 		role: "CRM Technical Specialist",
 		logo: ricsLogo,
-		summary:
-			"Custom HTML email templates and automated communications in Adobe Campaign Standard.",
-		description:
-			"Created custom HTML email templates and automated marketing communications using Adobe Campaign Standard, improving operational efficiency across business units. Managed the communications calendar through Monday.com for streamlined planning and execution, and provided email best practice guidance to maintain brand consistency and audience engagement.",
-		tools: ["HTML email", "Adobe Campaign Standard", "Monday.com"],
+		logoHeight: 100,
 	},
 	{
 		id: "boots",
 		company: "Boots UK",
 		role: "Adobe Campaign Specialist",
 		logo: bootsLogo,
-		summary:
-			"HTML, CSS and JavaScript templates in Adobe Campaign Classic and AEM, Movable Ink personalisation and Airship app messaging.",
-		description:
-			"Developed email templates in Adobe Campaign Classic and Adobe Experience Manager using HTML, CSS and JavaScript, supporting scalable, brand-aligned digital campaigns. Integrated Movable Ink to add dynamic, personalised content, managed mobile app communications via Airship for targeted, real-time messaging, and coordinated multi-channel delivery to keep messaging consistent and on time.",
-		tools: [
-			"HTML",
-			"CSS",
-			"JavaScript",
-			"Adobe Campaign Classic",
-			"Adobe Experience Manager",
-			"Movable Ink",
-			"Airship",
-		],
+		logoHeight: 88,
+	},
+	{
+		id: "xero",
+		company: "Xero",
+		role: "Marketing Automation Specialist",
+		logo: xeroLogo,
+		logoHeight: 100,
 	},
 ];
 
-/*
- * Card buttons: `live` adds "View site"; `repo` adds "View details" (GitHub),
- * except when `context` is "Client project".
- */
 export const projects = [
 	{
 		id: "NIVA",
 		title: "NIVA",
 		tagline: "Client site for local business",
-		theme: "orange",
+		theme: "sky",
 		image: nivaShot,
 		imageAlt: "NIVA Hero page",
 		stack: ["React", "vitejs"],

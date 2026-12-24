@@ -2,13 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LuCheck, LuFlaskConical, LuGitBranch, LuPause, LuPlay, LuRotateCcw, LuZap } from "react-icons/lu";
 import useReveal from "../hooks/useReveal";
 
-/*
- * Animated "IDE" showing a Jest test being written for a Lightning Web
- * Component, then run. Purely illustrative: the visual is aria-hidden and the
- * full test file is provided as text for screen readers. Motion pauses
- * off-screen, can be paused/replayed, and is static under reduced motion.
- */
-
 const CODE = `import { createElement } from 'lwc';
 import AccountCard from 'c/accountCard';
 import getAccount from '@salesforce/apex/AccountCtrl.getAccount';
@@ -43,7 +36,6 @@ describe('c-account-card', () => {
   });
 });`;
 
-// Lines already in the file before "typing" starts (imports + mock setup).
 const PREFILLED_LINES = 9;
 
 const TESTS = [
@@ -54,7 +46,6 @@ const TESTS = [
 
 const SPEC = ["Renders the account name", "Handles Apex errors", "Passes accessibility checks"];
 
-/* --- Tiny JS tokenizer for syntax colours -------------------------------- */
 const KEYWORDS = new Set([
 	"import", "from", "const", "async", "await", "new", "default", "true", "false", "null", "return",
 ]);
@@ -105,7 +96,6 @@ const LwcLab = () => {
 	const [t, setT] = useState(() => (prefersReducedMotion() ? FINAL_T : 0));
 	const [playing, setPlaying] = useState(!reduced);
 	const [visible, setVisible] = useState(false);
-	// Editor shows fewer lines on small screens (keep in sync with --visible in lab.css).
 	const [visibleLines, setVisibleLines] = useState(() =>
 		window.matchMedia && window.matchMedia("(max-width: 760px)").matches ? 14 : 18,
 	);
@@ -120,7 +110,6 @@ const LwcLab = () => {
 		};
 	}, []);
 
-	// Only animate while the IDE is on screen.
 	useEffect(() => {
 		const node = windowRef.current;
 		if (!node || !("IntersectionObserver" in window)) {
@@ -134,7 +123,6 @@ const LwcLab = () => {
 		return () => observer.disconnect();
 	}, []);
 
-	// Advance the clock with requestAnimationFrame (stops when hidden/paused).
 	useEffect(() => {
 		if (!playing || !visible) return undefined;
 		let frame;
@@ -163,7 +151,6 @@ const LwcLab = () => {
 	const done = t >= DONE_AT;
 	const phase = isTyping ? "typing" : done ? "done" : running ? "running" : "ready";
 
-	// Render code up to `typed` characters, keeping the caret line in view.
 	const { rows, caretLine } = useMemo(() => {
 		const out = [];
 		let offset = 0;
@@ -185,7 +172,6 @@ const LwcLab = () => {
 		}
 		return { rows: out, caretLine: caret };
 	}, [typed]);
-
 
 	const replay = () => {
 		setT(0);

@@ -1,11 +1,5 @@
 import { useEffect, useRef } from "react";
 
-/*
- * Adds `is-visible` to the element once it scrolls into view so CSS can
- * play an entrance animation. Content is fully visible by default; the
- * hidden start state only applies while `html.js-motion` is set, which
- * App removes when the visitor prefers reduced motion.
- */
 const useReveal = (options = { threshold: 0.15 }) => {
 	const ref = useRef(null);
 

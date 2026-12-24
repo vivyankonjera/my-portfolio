@@ -28,13 +28,13 @@
 	width: 60%;
 	aspect-ratio: 1;
 	border-radius: 50%;
-	background: var(--gradient-brand);
+	background: #8b8d93;
 	filter: blur(80px);
-	opacity: 0.45;
+	opacity: 0.25;
 }
 
-.eyebrowOnDark {
-	color: #ff9ed6;
+.eyebrow.eyebrowOnDark {
+	color: var(--color-pop);
 }
 
 .contactTitle {
@@ -116,7 +116,7 @@
 
 .channelText small {
 	font-size: 0.875rem;
-	color: rgba(255, 255, 255, 0.78);
+	color: rgba(255, 255, 255, 0.85);
 }
 
 .channelArrow {
